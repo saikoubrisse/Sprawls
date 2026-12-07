@@ -51,7 +51,7 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 .arena{position:relative;width:min(100%,calc(78dvh - 290px));min-width:240px;max-width:560px;aspect-ratio:1;margin:4px auto 0}
 .arena.hit .ring{stroke:var(--red2)}
 .oct{position:absolute;inset:0;width:100%;height:100%}
-#gl{position:absolute;left:-15%;top:-15%;width:130%;height:130%;pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .oct{overflow:visible}
 .ring{transition:stroke .25s}
 .wm{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.07;filter:grayscale(1);pointer-events:none}
@@ -78,8 +78,6 @@ body.shake .screen{animation:shk .45s}
   </div>
 
   <div class="arena" id="arena">
-    <svg class="oct" id="oct" aria-hidden="true"></svg>
-    <img class="wm" src="logo.jpg" alt="">
     <canvas id="gl" aria-label="Dés"></canvas>
   </div>
 
@@ -190,19 +188,75 @@ function init3D(){
   ren=new THREE.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true});
   ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
   ren.outputEncoding=THREE.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
-  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,1,10000);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x3a3a3a,.75));
-  sun=new THREE.DirectionalLight(0xffffff,.85);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;scene.add(sun,sun.target);
-  ground=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.5}));ground.receiveShadow=true;scene.add(ground);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(34,1,1,20000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x2a2a2a,.7));
+  sun=new THREE.DirectionalLight(0xffffff,.9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;scene.add(sun,sun.target);
   D.forEach((d,i)=>{d.mats=DIE[i].labels.map(l=>new THREE.MeshStandardMaterial({map:faceTexture(l,DIE[i]),roughness:.38,metalness:0}))});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{D.forEach((d,i)=>d.mats.forEach((m,k)=>{m.map.dispose();m.map=faceTexture(DIE[i].labels[k],DIE[i]);m.needsUpdate=true}));render()});
+  logoImg=new Image();logoImg.onload=()=>{if(matTex){paintMat();render()}};logoImg.src='logo.jpg';
+}
+// ----- la cage : tapis, grillage, poteaux, coin rouge / coin bleu -----
+let cage=null,cageL=0,matCanvas=null,matTex=null,logoImg=null;
+function paintMat(){
+  const c=matCanvas,g=c.getContext('2d'),W=c.width,h=W/2;
+  const gr=g.createRadialGradient(h,h*.9,10,h,h,h);gr.addColorStop(0,'#3a3a3a');gr.addColorStop(1,'#232323');
+  g.fillStyle=gr;g.fillRect(0,0,W,W);
+  const oct=(r,col,lw)=>{g.beginPath();for(let k=0;k<8;k++){const a=(22.5+k*45)*R;g[k?'lineTo':'moveTo'](h+r*Math.cos(a),h+r*Math.sin(a))}g.closePath();g.strokeStyle=col;g.lineWidth=lw;g.stroke()};
+  oct(h*.93,'rgba(209,38,46,.45)',6);
+  if(logoImg&&logoImg.complete&&logoImg.naturalWidth){const d=W*.5;g.save();g.globalAlpha=.16;g.beginPath();g.arc(h,h,d/2,0,Math.PI*2);g.clip();g.filter='grayscale(1)';g.drawImage(logoImg,h-d/2,h-d/2,d,d);g.restore()}
+  g.beginPath();g.arc(h,h,W*.27,0,Math.PI*2);g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=4;g.stroke();
+  if(matTex)matTex.needsUpdate=true;
+}
+function chainTexture(){
+  const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  g.strokeStyle='rgba(185,185,185,.95)';g.lineWidth=3;g.lineCap='round';
+  g.beginPath();g.moveTo(0,32);g.lineTo(32,0);g.lineTo(64,32);g.lineTo(32,64);g.closePath();g.stroke();
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t;
+}
+function buildCage(){
+  if(cage){scene.remove(cage);cage.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+  cage=new THREE.Group();scene.add(cage);
+  const rV=A/Math.cos(22.5*R), side=2*A*Math.tan(22.5*R), H=S*2.0, post=S*.17;
+  // tapis
+  if(!matCanvas){matCanvas=document.createElement('canvas');matCanvas.width=matCanvas.height=1024}
+  if(!matTex){matTex=new THREE.CanvasTexture(matCanvas);matTex.encoding=THREE.sRGBEncoding}
+  paintMat();
+  const apron=new THREE.Mesh(new THREE.CircleGeometry(rV*1.18,8,Math.PI/8),new THREE.MeshStandardMaterial({color:0x141414,roughness:.9}));
+  apron.position.z=-1;apron.receiveShadow=true;cage.add(apron);
+  const mat=new THREE.Mesh(new THREE.CircleGeometry(rV,8,Math.PI/8),new THREE.MeshStandardMaterial({map:matTex,roughness:.85}));
+  mat.receiveShadow=true;cage.add(mat);
+  // grillage + boudins
+  const net=chainTexture();
+  const pad=new THREE.MeshStandardMaterial({color:0x111111,roughness:.6});
+  for(let k=0;k<8;k++){
+    const a=k*45*R, cx=A*Math.cos(a), cy=-A*Math.sin(a), rot=Math.atan2(cy,cx)+Math.PI/2;
+    const tex=net.clone();tex.needsUpdate=true;tex.repeat.set(side/(S*.32),H/(S*.32));
+    const fm=new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.25,side:THREE.DoubleSide,roughness:.5,metalness:.4,depthWrite:false});
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(side,H),fm);f.rotation.set(Math.PI/2,0,0);
+    const holder=new THREE.Group();holder.position.set(cx,cy,0);holder.rotation.z=rot;
+    f.position.z=H/2;holder.add(f);
+    const top=new THREE.Mesh(new THREE.CylinderGeometry(S*.1,S*.1,side,12),pad);top.rotation.z=Math.PI/2;top.position.z=H;top.castShadow=true;holder.add(top);
+    const base=new THREE.Mesh(new THREE.BoxGeometry(side,S*.12,S*.28),pad);base.position.z=S*.14;holder.add(base);
+    cage.add(holder);
+  }
+  // poteaux
+  for(let k=0;k<8;k++){
+    const a=(22.5+k*45)*R, x=rV*Math.cos(a), y=-rV*Math.sin(a);
+    const p=new THREE.Mesh(new THREE.CylinderGeometry(post,post,H*1.08,16),pad);p.rotation.x=Math.PI/2;p.position.set(x,y,H*.54);p.castShadow=true;cage.add(p);
+    const col=0x1c1c1c;
+    const cover=new THREE.Mesh(new THREE.CylinderGeometry(post*1.25,post*1.25,H*.82,16),new THREE.MeshStandardMaterial({color:col,roughness:.45}));
+    cover.rotation.x=Math.PI/2;cover.position.set(x,y,H*.5);cover.castShadow=true;cage.add(cover);
+  }
 }
 function layout3D(){
-  const Lr=L*1.3; ren.setSize(Lr,Lr,false);
-  cam.position.set(0,0,(Lr/2)/Math.tan(16*R));cam.lookAt(0,0,0);cam.updateProjectionMatrix();
-  sun.position.set(-L*.35,L*.45,L*1.4);
-  const sc=sun.shadow.camera;sc.left=sc.bottom=-L*.75;sc.right=sc.top=L*.75;sc.near=1;sc.far=L*4;sc.updateProjectionMatrix();
-  ground.scale.set(L*1.5,L*1.5,1);
+  ren.setSize(L,L,false);
+  // caméra au-dessus de la cage
+  // recul calculé pour que le haut de la cage (plus proche de la caméra) tienne entier dans l'image
+  const H=S*2.0, dist=H+(A+S*.45)*1.04/Math.tan(17*R);
+  cam.position.set(0,0,dist);cam.lookAt(0,0,0);cam.updateProjectionMatrix();
+  sun.position.set(-L*.35,L*.3,L*1.4);
+  const sc=sun.shadow.camera;sc.left=sc.bottom=-L*.8;sc.right=sc.top=L*.8;sc.near=1;sc.far=L*4;sc.updateProjectionMatrix();
+  if(cageL!==L){cageL=L;buildCage()}
   if(geoS!==S){geoS=S;const geo=roundedBox(S);D.forEach(d=>{if(d.mesh){scene.remove(d.mesh);d.mesh.geometry.dispose()}d.mesh=new THREE.Mesh(geo,d.mats);d.mesh.castShadow=true;scene.add(d.mesh)})}
 }
 function render(){
@@ -213,7 +267,7 @@ function render(){
 }
 function measure(){
   L=arena.clientWidth;C=L/2;A=L/2-7;S=Math.round(Math.max(44,Math.min(88,L*.135)));
-  drawOct();if(has3D){if(!ren)init3D();layout3D()}
+  if(has3D){if(!ren)init3D();layout3D()}
 }
 function rest(){
   D.forEach((d,i)=>{d.body=null;d.x=(i?.95:-.95);d.y=0;d.z=.5});render();
@@ -257,7 +311,7 @@ function buildWorld(){
     b.quaternion.setFromVectors(new CANNON.Vec3(0,0,1),new CANNON.Vec3(-Math.cos(a),Math.sin(a),0));
     world.addBody(b);wallBodies.push(b);
   }
-  const top=new CANNON.Body({mass:0,material:mWall});top.addShape(new CANNON.Plane());top.position.set(0,0,3.6);
+  const top=new CANNON.Body({mass:0,material:mWall});top.addShape(new CANNON.Plane());top.position.set(0,0,2.5);
   top.quaternion.setFromVectors(new CANNON.Vec3(0,0,1),new CANNON.Vec3(0,0,-1));world.addBody(top);wallBodies.push(top);
   D.forEach((d,i)=>{
     const b=new CANNON.Body({mass:1,material:mDie,shape:new CANNON.Box(new CANNON.Vec3(.5,.5,.5)),linearDamping:.04,angularDamping:.01});
@@ -280,7 +334,7 @@ function throwDice(){
   buildWorld();const Au=A/S;
   D.forEach((d,i)=>{
     const b=d.body;d.still=0;
-    b.position.set((i?1:-1)*rf(.7,1.1),-(Au-1.1),rf(2,2.6));
+    b.position.set((i?1:-1)*rf(.7,1.1),-(Au-1.1),rf(1.3,1.7));
     const q=new CANNON.Quaternion();q.setFromEuler(rf(0,6.3),rf(0,6.3),rf(0,6.3));b.quaternion.copy(q);
     b.velocity.set(rf(-3,3)+(i?1:-1),rf(7.5,10.5),rf(3.5,5.5));
     const sg=()=>Math.random()<.5?-1:1;b.angularVelocity.set(sg()*rf(38,52),sg()*rf(38,52),rf(-14,14));
