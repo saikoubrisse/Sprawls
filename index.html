@@ -51,7 +51,7 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 .arena{position:relative;width:min(100%,calc(78dvh - 290px));min-width:240px;max-width:560px;aspect-ratio:1;margin:4px auto 0}
 .arena.hit .ring{stroke:var(--red2)}
 .oct{position:absolute;inset:0;width:100%;height:100%}
-#gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gl{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none}
 .oct{overflow:visible}
 .ring{transition:stroke .25s}
 .wm{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.07;filter:grayscale(1);pointer-events:none}
@@ -249,10 +249,10 @@ function buildCage(){
   }
 }
 function layout3D(){
-  ren.setSize(L,L,false);
+  ren.setSize(L+28,L+28,false);
   // caméra au-dessus de la cage
   // recul calculé pour que le haut de la cage (plus proche de la caméra) tienne entier dans l'image
-  const H=S*2.0, dist=H+(A+S*.45)*1.04/Math.tan(17*R);
+  const H=S*2.0, dist=H+(A+S*.3)/Math.tan(17*R);
   cam.position.set(0,0,dist);cam.lookAt(0,0,0);cam.updateProjectionMatrix();
   sun.position.set(-L*.35,L*.3,L*1.4);
   const sc=sun.shadow.camera;sc.left=sc.bottom=-L*.8;sc.right=sc.top=L*.8;sc.near=1;sc.far=L*4;sc.updateProjectionMatrix();
