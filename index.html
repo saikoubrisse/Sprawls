@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sprawls</title>
-<meta name="app-version" content="2026-12-07-test-github">
 <meta name="claude:search" content="Appli de lancer de dés pour un club de MMA : deux dés en 3D sont jetés dans un octogone, roulent, rebondissent contre les bords de la cage puis s'arrêtent. Le produit des deux dés donne le nombre de sprawls à faire en cas de retard, affiché en grand en haut avec un commentaire rigolo. Ambiance sombre noir, blanc et rouge, bruits de dés et cloche de round. Genre : lanceur de dés, gage sportif.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -109,24 +108,24 @@ h2 button{font:700 15px Barlow,sans-serif;background:none;border:0;color:var(--g
 {
 // ===== Commentaires : un par score possible (modifiables) =====
 const COMMENTS={
-  0:"T'es bien… pour cette fois.",
+  0:"Ah, t'es bien !",
   5:"Cadeau. Profite, ça durera pas.",
-  10:"Échauffement offert par la maison.",
-  15:"Ça passe crème.",
+  10:"Même pas mal.",
+  15:"Ça passe crème… pour cette fois.",
   20:"Tranquille, ça chauffe juste les cuisses.",
-  25:"Fallait pas arriver en retard bg.",
+  25:"Petit tarif, mais tarif quand même.",
   30:"Le réveil, tu connais ?",
-  40:"Ça commence à piquer.",
-  45:"Tu vas transpirer avant l'échauffement.",
-  50:"Cinquante. Le coach a le sourire.",
-  60:"Le tapis va apprendre à te connaître.",
-  75:"Respire. Ça va être long.",
-  80:"Tes cuisses te détestent déjà.",
-  90:"Prévois de l'eau. Beaucoup d'eau.",
-  100:"CENT. Bienvenue au club.",
-  120:"Appelle ta mère, dis-lui que tu l'aimes.",
-  125:"Même le coq a mal pour toi.",
-  150:"JACKPOT. Plus jamais en retard, hein ?"
+  40:"Échauffement VIP, rien que pour toi.",
+  45:"Ça commence à piquer.",
+  50:"La moitié de cent. Le coach a le sourire.",
+  60:"Fallait pas arriver en retard, mon BG.",
+  75:"Respire, ça va être long.",
+  80:"Le tapis va connaître ton visage.",
+  90:"Ramène une serpillière, tu vas transpirer.",
+  100:"Flop.",
+  120:"Gros flop.",
+  125:"Énorme flop.",
+  150:"Maxi flop."
 };
 const $=id=>document.getElementById(id);
 const VAL=[0,5,10,15,20,25], MUL=[1,2,3,4,5,6];
