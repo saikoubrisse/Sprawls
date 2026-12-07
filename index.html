@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 .lbl{font-family:Bungee,Impact,sans-serif;font-size:clamp(18px,5vw,24px);line-height:1.1;color:var(--red2);margin-top:2px}
 .com{min-height:2.6em;padding:0 8px;margin:6px auto 0;max-width:30ch;font-size:19px;font-weight:700;line-height:1.3;text-wrap:balance}
 .com.pop{animation:pop .4s ease-out}
-.when{color:var(--grey);font-size:14px;min-height:1.3em;margin-top:2px}
+
 
 @keyframes pop{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 .arena{position:relative;width:min(100%,calc(78dvh - 290px));min-width:240px;max-width:560px;aspect-ratio:1;margin:4px auto 0}
@@ -74,7 +74,6 @@ body.shake .screen{animation:shk .45s}
     <span class="big wait" id="total">?</span>
     <div class="lbl" id="lbl">sprawls</div>
     <div class="com" id="com">Retard ? Lance les dés.</div>
-    <div class="when" id="when"></div>
   </div>
 
   <div class="arena" id="arena">
@@ -387,12 +386,11 @@ function reveal(){
   const d=new Date();
   st.hist.unshift({t:String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),d:v+' × '+m,n});
   st.hist=st.hist.slice(0,10);save();renderHist();
-  $('when').textContent='Lancé à '+st.hist[0].t;
   $('go').disabled=false;
 }
 $('go').addEventListener('click',()=>{
   if(running)return;
-  unlock();$('when').textContent='';
+  unlock();
   $('go').disabled=true;
   $('total').classList.add('wait');$('lbl').textContent='sprawls';$('com').textContent='…';
   if(!hasPhys||!has3D||matchMedia('(prefers-reduced-motion: reduce)').matches){
