@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 </head>
 <body>
 <style>
-.screen{position:relative;height:100vh;height:100dvh;min-height:560px;max-width:620px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-evenly;padding:max(8px,env(safe-area-inset-top)) 14px 13dvh}
+.screen{position:relative;height:100vh;height:100dvh;min-height:560px;max-width:620px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(18px,3.4dvh,34px);padding:max(8px,env(safe-area-inset-top)) 14px 14px}
 .top{position:absolute;top:max(8px,env(safe-area-inset-top));right:14px;z-index:2}
 .snd{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #3a3a3a;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
 .snd svg{width:20px;height:20px}
@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 
 
 @keyframes pop{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
-.arena{position:relative;width:min(100%,calc(80dvh - 280px));min-width:240px;max-width:560px;aspect-ratio:1;margin:0 auto;flex:none}
+.arena{position:relative;width:min(94%,calc(76dvh - 290px));min-width:240px;max-width:560px;aspect-ratio:1;margin:0 auto;flex:none}
 .arena.hit .ring{stroke:var(--red2)}
 .oct{position:absolute;inset:0;width:100%;height:100%}
 #gl{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none}
