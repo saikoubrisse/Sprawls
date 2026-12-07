@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 </head>
 <body>
 <style>
-.screen{position:relative;min-height:100vh;min-height:100dvh;max-width:620px;margin:0 auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 14px 22vh;padding-bottom:max(22dvh,env(safe-area-inset-bottom))}
+.screen{position:relative;max-width:620px;margin:0 auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 14px 18px}
 .top{position:absolute;top:max(8px,env(safe-area-inset-top));right:14px;z-index:2}
 .snd{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #3a3a3a;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
 .snd svg{width:20px;height:20px}
@@ -84,7 +84,7 @@ body.shake .screen{animation:shk .45s}
 </div>
 
 <style>
-.set{max-width:620px;margin:0 auto;padding:0 14px 32px}
+.set{max-width:620px;margin:0 auto;padding:0 14px max(32px,env(safe-area-inset-bottom))}
 h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;margin:8px 0;display:flex;justify-content:space-between;align-items:baseline}
 h2 button{font:700 15px Barlow,sans-serif;background:none;border:0;color:var(--grey);text-decoration:underline;min-height:44px}
 .hist{list-style:none;margin:0;padding:0}
