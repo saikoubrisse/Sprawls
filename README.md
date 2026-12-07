@@ -7,5 +7,5 @@ le dé de valeur (0 à 25) × le dé multiplicateur (×1 à ×6) donne son nombr
 - `sounds/` : bruits de dés et cloche
 - `manifest.webmanifest`, `icon-*.png` : installation sur l'écran d'accueil
 
-Crédits sons : bruits de dés du projet 3d-dice/dice-box-threejs (MIT),
+Crédits sons : bruits de dés et de bord de table du projet 3d-dice/dice-box-threejs (MIT),
 cloche de boxe du projet Antoine-lab-pixel/BoxingClock (MIT).

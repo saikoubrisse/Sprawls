@@ -273,7 +273,7 @@ function rest(){
 }
 
 // ----- vrais sons enregistrés -----
-const SFX={felt:7,metal:5,dice:8,bell:0,bell3:0};
+const SFX={felt:7,rim:5,dice:8,bell:0,bell3:0};
 const raw={},buf={};let ac=null,unlocked=false;
 for(const k in SFX){const n=SFX[k];const names=n?Array.from({length:n},(_,i)=>k+(i+1)):[k];
   raw[k]=names.map(nm=>fetch('sounds/'+nm+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null))}
@@ -294,7 +294,7 @@ function play(k,vol,rate){
 
 // ----- physique (cannon.js) -----
 let world=null,floor=null,wallBodies=[],running=false,last=0,t0=0,flickT=0,endT=0,nudges=0;
-const lastSnd={felt:[0,0],metal:[0,0],dice:[0]};
+const lastSnd={felt:[0,0],rim:[0,0],dice:[0]};
 function buildWorld(){
   world=new CANNON.World();world.gravity.set(0,0,-30);world.allowSleep=true;
   world.broadphase=new CANNON.NaiveBroadphase();world.solver.iterations=14;
@@ -318,7 +318,7 @@ function buildWorld(){
     b.addEventListener('collide',e=>{
       const v=Math.abs(e.contact.getImpactVelocityAlongNormal()),now=performance.now();
       if(e.body===floor){if(v>.7&&now-lastSnd.felt[i]>70){lastSnd.felt[i]=now;play('felt',v/9)}}
-      else if(wallBodies.includes(e.body)){if(v>.5&&now-lastSnd.metal[i]>90){lastSnd.metal[i]=now;play('metal',v/10)}}
+      else if(wallBodies.includes(e.body)){if(v>.5&&now-lastSnd.rim[i]>90){lastSnd.rim[i]=now;play('rim',v/11)}}
       else if(v>.4&&now-lastSnd.dice[0]>80){lastSnd.dice[0]=now;play('dice',v/7)}
     });
     world.addBody(b);d.body=b;
