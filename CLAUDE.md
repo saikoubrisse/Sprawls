@@ -28,5 +28,6 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 
 ## Mise en ligne
 
-- Dépôt GitHub `saikoubrisse/Sprawls`, branche `main`, relié à Netlify (site `sprawls`, https://sprawls.netlify.app) : chaque push sur `main` publie automatiquement. Rappel : ne pousser qu'après son « vas-y ».
-- Attention aux crédits Netlify gratuits du mois (déjà presque épuisés une fois en déc. 2026) : éviter les dizaines de petits pushs, regrouper les changements.
+- Dépôt GitHub `saikoubrisse/Sprawls`, branche `main`, publié par **GitHub Pages** (depuis le 10/12/2026) : https://saikoubrisse.github.io/Sprawls/ . Chaque push sur `main` est en ligne en une minute environ. Rappel : ne pousser qu'après son « vas-y ».
+- Ancienne adresse Netlify (https://sprawls.netlify.app) : abandonnée. Le fichier `_redirects` y renvoie vers GitHub Pages (Netlify ne sert plus que cette redirection ; Saïkou pourra supprimer le site Netlify). Ne pas supprimer `_redirects` tant que le site Netlify existe.
+- Les chemins doivent rester relatifs (`sounds/…`, `logo.jpg`) : l'appli est servie dans le sous-dossier `/Sprawls/`.
