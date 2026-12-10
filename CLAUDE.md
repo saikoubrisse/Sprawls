@@ -4,6 +4,9 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 
 ## Comment travailler avec Saïkou
 
+- **Publier sans que Saïkou ait à le demander.** Il parle normalement, sans jamais parler de branches ni de GitHub. Quand une modif est terminée et testée, la mettre directement sur `main` (fusionner la branche de travail dans `main` et pousser), pour qu'elle soit en ligne tout de suite. Exception : seulement après la liste de changements validée et son « vas-y ». Si c'est impossible depuis la session, le lui dire en une phrase simple et lui indiquer le seul bouton à cliquer.
+- **Apprendre ses règles tout seul.** Quand Saïkou donne une préférence ou une règle qui vaut pour la suite (« toujours… », « jamais… », « à chaque fois… », ou une correction qu'il a déjà dû répéter), l'ajouter aussitôt dans ce CLAUDE.md, dans la bonne section, sans lui demander, et le mentionner en une ligne. Il ne doit jamais avoir à répéter une règle.
+- Il s'adresse à Claude Code comme à un collègue : pas de jargon, pas de questions inutiles, on fait puis on dit ce qui a été fait et ce qui n'a pas pu être vérifié.
 - Coach de MMA, débutant en code (5/10, quasi jamais de Terminal). Tout en français, simple, franc et direct, sans détour. Ne jamais lui mentir ni dire qu'une chose marche sans l'avoir vérifiée.
 - **Règle propre à cette appli : on fixe d'abord avec lui toute la liste des changements, et on ne publie que quand il dit « vas-y ».** Chaque push sur `main` est publié tout de suite chez les élèves.
 - Il préfère qu'on prenne le temps de bien faire plutôt que se presser.
