@@ -15,7 +15,7 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 
 - Pensée pour être lue de loin sur le tapis : gros chiffres, gros bouton LANCER placé à portée de pouce.
 - Pas de texte d'explication à l'écran, pas d'emojis.
-- Logo : toute proposition de logo part du logo actuel (bonhomme noir en sprawl, ombrage de la position de départ derrière, fond rouge) et reste proche de lui ; pas d'idées éloignées (dés, lettre, badge…).
+- Logo : toute proposition de logo montre le bonhomme en sprawl, dans le style choisi le 23/12/2026 : bonhomme rouge très foncé `#410002` sur fond rouge clair `#FFB4AB` (avec ou sans ombrage de la position de départ), à la manière de ses autres applis. Rester sur ce style ; pas d'idées éloignées (dés, lettre, badge…).
 - Majuscule à la première lettre de chaque texte affiché (titres, libellés, boutons : « Sprawls », « Derniers lancers », « Lancer »).
 - **Pas de lancer en secouant le téléphone** (retiré exprès : iOS redemande l'autorisation à chaque ouverture). Seulement le bouton.
 - Phrases par score (`COMMENTS`, en haut du script) : c'est Saïkou qui choisit les mots exacts. Pas de point final. Ne pas les réécrire de sa propre initiative. Idée gardée pour plus tard : une phrase différente par score.
