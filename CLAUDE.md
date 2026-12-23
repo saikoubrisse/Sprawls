@@ -15,6 +15,7 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 
 - Pensée pour être lue de loin sur le tapis : gros chiffres, gros bouton LANCER placé à portée de pouce.
 - Pas de texte d'explication à l'écran, pas d'emojis.
+- Majuscule à la première lettre de chaque texte affiché (titres, libellés, boutons : « Sprawls », « Derniers lancers », « Lancer »).
 - **Pas de lancer en secouant le téléphone** (retiré exprès : iOS redemande l'autorisation à chaque ouverture). Seulement le bouton.
 - Phrases par score (`COMMENTS`, en haut du script) : c'est Saïkou qui choisit les mots exacts. Pas de point final. Ne pas les réécrire de sa propre initiative. Idée gardée pour plus tard : une phrase différente par score.
 - Pas de délai après le résultat ; la mise au ralenti avant que les dés s'arrêtent est voulue.
