@@ -13,7 +13,8 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 
 ## Règles produit
 
-- Pensée pour être lue de loin sur le tapis : gros chiffres, gros bouton LANCER placé à portée de pouce.
+- Pensée pour être lue de loin sur le tapis : gros chiffres, gros bouton « Lancer » placé à portée de pouce.
+- Design (choisi le 23/12/2026, comme ses autres applis) : style Google Material 3 sombre, police Roboto (400/500), fond `#131314`, cartes `#1E1F20`, une seule couleur d'accent rouge clair `#FFB4AB` (texte `#690005` sur le bouton Lancer). Bouton son rond avec seulement l'icône ; historique en cartes plates arrondies. Logo : bonhomme `#410002` en sprawl avec ombrage `#D87A70` sur fond `#FFB4AB` (logo « A »).
 - Pas de texte d'explication à l'écran, pas d'emojis.
 - Logo : toute proposition de logo montre le bonhomme en sprawl, dans le style choisi le 23/12/2026 : bonhomme rouge très foncé `#410002` sur fond rouge clair `#FFB4AB` (avec ou sans ombrage de la position de départ), à la manière de ses autres applis. Rester sur ce style ; pas d'idées éloignées (dés, lettre, badge…).
 - Majuscule à la première lettre de chaque texte affiché (titres, libellés, boutons : « Sprawls », « Derniers lancers », « Lancer »).
@@ -25,6 +26,7 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 ## Technique
 
 - Tout est dans `index.html` (HTML, CSS, JS, sans étape de build). Dés en 3D avec three.js r128 et cannon.js 0.6.2 chargés depuis cdnjs.
+- Les icônes sont appelées avec `?v=N` (dans `index.html` et `manifest.webmanifest`) : augmenter N à chaque nouveau logo, sinon les téléphones gardent l'ancien.
 - Réglages et historique gardés dans le `localStorage` du téléphone (clé `sprawlDice4`).
 - `sounds/` : dés, bords, tapis, cloche (sons sous licence MIT, crédits dans `README.md`). `logo.jpg` = logo du club au sol de l'octogone. `icon-*.png` + `manifest.webmanifest` = installation sur l'écran d'accueil.
 

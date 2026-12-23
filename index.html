@@ -6,25 +6,23 @@
 <title>Sprawls</title>
 <meta name="claude:search" content="Appli de lancer de dés pour un club de MMA : deux dés en 3D sont jetés dans un octogone, roulent, rebondissent contre les bords de la cage puis s'arrêtent. Le produit des deux dés donne le nombre de sprawls à faire en cas de retard, affiché en grand en haut avec un commentaire rigolo. Ambiance sombre noir, blanc et rouge, bruits de dés et cloche de round. Genre : lanceur de dés, gage sportif.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?v=3">
-<link rel="icon" type="image/png" href="icon-192.png?v=3">
-<meta name="theme-color" content="#1b1b1b">
+<link rel="apple-touch-icon" href="icon-180.png?v=4">
+<link rel="icon" type="image/png" href="icon-192.png?v=4">
+<meta name="theme-color" content="#131314">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sprawls">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tendu, salle de combat, lisible de loin
-   IDEA: les dés jetés dans l'octogone, comme avant un combat
-   PICTURE: la cage vue du dessus, où les dés roulent et rebondissent (WebGL)
-   COLOUR and TYPE: anthracite, blanc cassé, rouge et bordeaux du logo ; Bungee + Barlow
-   LAYOUT: un écran : score en haut, octogone au milieu, bouton sous le pouce */
-:root{color-scheme:dark;--bg:#1b1b1b;--ring:#2a2a2a;--ink:#f5f5f3;--red:#a3191f;--red2:#d1262e;--maroon:#2a0507;--grey:#9a9a9a}
+/* Style Google Material 3 sombre, comme les autres applis de Saïkou :
+   police Roboto (400/500), une seule couleur d'accent rouge, cartes plates.
+   Un écran : score en haut, octogone au milieu, bouton sous le pouce */
+:root{color-scheme:dark;--bg:#131314;--card:#1E1F20;--card2:#2A2B2D;--ink:#E3E3E3;--grey:#C4C7C5;--acc:#FFB4AB;--on-acc:#690005;--accc:#93000A;--on-accc:#FFDAD6;--red2:#FFB4AB}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Roboto,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -32,18 +30,18 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 <style>
 .screen{position:relative;height:100vh;height:100dvh;min-height:560px;max-width:620px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(18px,3.4dvh,34px);padding:max(8px,env(safe-area-inset-top)) 14px 14px}
 .top{position:absolute;top:max(8px,env(safe-area-inset-top));right:14px;z-index:2}
-.snd{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #3a3a3a;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
-.snd svg{width:20px;height:20px}
+.snd{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:50%;border:0;background:var(--card2);color:var(--ink)}
+.snd svg{width:24px;height:24px}
 .snd .off{display:none}
 .snd[aria-pressed=false]{color:var(--grey)}
 .snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:block}
 .result{text-align:center;padding-top:4px}
-.big{display:block;font-family:Bungee,Impact,sans-serif;font-size:clamp(80px,25vw,136px);line-height:1;color:var(--ink);text-shadow:0 5px 0 var(--red),0 10px 24px rgba(0,0,0,.5)}
-.big.wait{color:#5f5f5f;text-shadow:none}
+.big{display:block;font-family:Roboto,system-ui,sans-serif;font-weight:500;font-size:clamp(88px,28vw,150px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.big.wait{color:#5E5E5E}
 .big.slam{animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes slam{0%{transform:scale(2.4);opacity:0}100%{transform:scale(1);opacity:1}}
-.lbl{font-family:Bungee,Impact,sans-serif;font-size:clamp(18px,5vw,24px);line-height:1.1;color:var(--red2);margin-top:2px}
-.com{min-height:2.6em;padding:0 8px;margin:6px auto 0;max-width:30ch;font-size:19px;font-weight:700;line-height:1.3;text-wrap:balance}
+.lbl{font-weight:500;font-size:clamp(20px,5.5vw,26px);line-height:1.1;color:var(--acc);margin-top:4px}
+.com{min-height:2.6em;padding:0 8px;margin:6px auto 0;max-width:30ch;font-size:19px;font-weight:400;line-height:1.3;color:var(--grey);text-wrap:balance}
 .com.pop{animation:pop .4s ease-out}
 
 
@@ -55,9 +53,9 @@ button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
 .oct{overflow:visible}
 .ring{transition:stroke .25s}
 .wm{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.07;filter:grayscale(1);pointer-events:none}
-.go{display:block;width:100%;margin-top:18px;padding:20px;border:0;border-radius:18px;background:var(--red);color:#fff;font-family:Bungee,Impact,sans-serif;font-size:30px;box-shadow:0 7px 0 var(--maroon);transition:transform .08s,box-shadow .08s,opacity .2s}
-.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--maroon)}
-.go:disabled{opacity:.5}
+.go{display:block;width:100%;margin-top:18px;padding:22px;border:0;border-radius:32px;background:var(--acc);color:var(--on-acc);font-family:Roboto,system-ui,sans-serif;font-weight:500;font-size:28px;letter-spacing:.01em;transition:transform .08s,opacity .2s}
+.go:active{transform:scale(.98)}
+.go:disabled{opacity:.38}
 body.shake .screen{animation:shk .45s}
 @keyframes shk{0%,100%{transform:none}20%{transform:translate(-9px,3px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(3px,-1px)}}
 </style>
@@ -66,13 +64,12 @@ body.shake .screen{animation:shk .45s}
     <button class="snd" id="snd" aria-pressed="true" aria-label="Son">
       <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
       <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
-      Son
     </button>
   </div>
 
   <div class="result" aria-live="polite">
     <span class="big wait" id="total">?</span>
-    <div class="lbl" id="lbl">sprawls</div>
+    <div class="lbl" id="lbl">Sprawls</div>
     <div class="com" id="com"></div>
   </div>
 
@@ -80,18 +77,18 @@ body.shake .screen{animation:shk .45s}
     <canvas id="gl" aria-label="Dés"></canvas>
   </div>
 
-  <button class="go" id="go">LANCER</button>
+  <button class="go" id="go">Lancer</button>
 </div>
 
 <style>
 .set{max-width:620px;margin:0 auto;padding:0 14px max(32px,env(safe-area-inset-bottom))}
-h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;margin:8px 0;display:flex;justify-content:space-between;align-items:baseline}
-h2 button{font:700 15px Barlow,sans-serif;background:none;border:0;color:var(--grey);text-decoration:underline;min-height:44px}
+h2{font-weight:500;font-size:14px;color:var(--grey);margin:8px 0 8px 4px;display:flex;justify-content:space-between;align-items:center}
+h2 button{font:500 14px Roboto,sans-serif;background:none;border:0;border-radius:20px;color:var(--acc);min-height:40px;padding:0 12px}
 .hist{list-style:none;margin:0;padding:0}
-.hist li{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid #333}
-.hist .n{font-family:Bungee,Impact,sans-serif;font-size:18px;color:var(--red2);white-space:nowrap}
+.hist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;margin-bottom:8px;border-radius:16px;background:var(--card)}
+.hist .n{font-weight:500;font-size:18px;color:var(--acc);white-space:nowrap}
 .hist .t{color:var(--grey);white-space:nowrap}
-.empty{color:var(--grey);padding:8px 4px}
+.empty{color:var(--grey);background:none!important;padding:8px 4px!important}
 </style>
 <section class="set">
   <h2>Derniers lancers <button id="clear">Effacer</button></h2>
@@ -161,7 +158,7 @@ function faceTexture(label,o){
   const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
   g.fillStyle=o.bg;g.fillRect(0,0,256,256);
   g.strokeStyle=o.edge;g.globalAlpha=.35;g.lineWidth=3;g.beginPath();g.roundRect?g.roundRect(34,34,188,188,26):g.rect(34,34,188,188);g.stroke();g.globalAlpha=1;
-  const isMul=label[0]==='×', num=isMul?label.slice(1):label, xs=.72, F=n=>n+'px Bungee, Impact, sans-serif';
+  const isMul=label[0]==='×', num=isMul?label.slice(1):label, xs=.72, F=n=>'500 '+n+'px Roboto, system-ui, sans-serif';
   let fs=118,wx=0;
   const total=()=>{g.font=F(fs);const wn=g.measureText(num).width;if(!isMul)return wn;g.font=F(fs*xs);wx=g.measureText('×').width;return wn+wx+fs*.04};
   let tw=total(); if(tw>168){fs*=168/tw;tw=total()}
@@ -377,7 +374,7 @@ function renderHist(){
 function reveal(){
   const v=VAL[result.fa],m=MUL[result.fb],n=v*m,tot=$('total'),com=$('com');
   tot.classList.remove('wait','slam');void tot.offsetWidth;tot.classList.add('slam');
-  tot.textContent=n;$('lbl').textContent=n>1?'sprawls':'sprawl';
+  tot.textContent=n;$('lbl').textContent=n>1?'Sprawls':'Sprawl';
   com.textContent=COMMENTS[n]||'';com.classList.remove('pop');void com.offsetWidth;com.classList.add('pop');
   play(n>=50?'bell3':'bell',.9,1);
   try{navigator.vibrate&&navigator.vibrate([60,40,140])}catch(e){}
@@ -392,7 +389,7 @@ $('go').addEventListener('click',()=>{
   if(running)return;
   unlock();
   $('go').disabled=true;
-  $('total').classList.add('wait');$('lbl').textContent='sprawls';$('com').textContent='…';
+  $('total').classList.add('wait');$('lbl').textContent='Sprawls';$('com').textContent='…';
   if(!hasPhys||!has3D||matchMedia('(prefers-reduced-motion: reduce)').matches){
     const fa=rnd(6),fb=rnd(6);result={fa,fb};D.forEach((d,i)=>{d.body=null;d.q=UPQ[i?fb:fa].slice()});rest();
     setTimeout(reveal,300);return;
