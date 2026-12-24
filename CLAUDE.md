@@ -10,6 +10,7 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 - Coach de MMA, débutant en code (5/10, quasi jamais de Terminal). Tout en français, simple, franc et direct, sans détour. Ne jamais lui mentir ni dire qu'une chose marche sans l'avoir vérifiée.
 - **Règle propre à cette appli : on fixe d'abord avec lui toute la liste des changements, et on ne publie que quand il dit « vas-y ».** Chaque push sur `main` est publié tout de suite chez les élèves.
 - Il préfère qu'on prenne le temps de bien faire plutôt que se presser.
+- **Toutes ses applis doivent pouvoir s'ouvrir sans réseau** (règle donnée le 24/12/2026 pour toutes ses applis). Ne jamais casser ça.
 
 ## Règles produit
 
@@ -21,11 +22,16 @@ Appli web (PWA) de lancer de dés pour les cours de MMA de Saïkou : un élève 
 - **Pas de lancer en secouant le téléphone** (retiré exprès : iOS redemande l'autorisation à chaque ouverture). Seulement le bouton.
 - Phrases par score (`COMMENTS`, en haut du script) : c'est Saïkou qui choisit les mots exacts. Pas de point final. Ne pas les réécrire de sa propre initiative. Idée gardée pour plus tard : une phrase différente par score.
 - Pas de délai après le résultat ; la mise au ralenti avant que les dés s'arrêtent est voulue.
-- Historique et stats sous le pli (il faut glisser pour les voir).
+- Historique sous le pli (il faut glisser pour les voir), groupé par jour (Aujourd'hui, Hier, date ; les anciens lancers sans date vont dans « Plus tôt »). 10 derniers lancers gardés.
+- Appui long (0,5 s) sur un lancer de l'historique : menu du bas « Supprimer ce lancer ». Toute suppression (un lancer ou « Effacer ») affiche un bandeau « Annuler » pendant 5 s, comme les applis Google. Le bouton « Effacer » est caché quand l'historique est vide.
+- L'écran reste allumé tant que l'appli est ouverte (Wake Lock, si le téléphone le permet).
+- Bouton « Lancer » collé en bas de l'écran (avec la marge de la barre de l'iPhone), octogone centré dans l'espace restant.
 
 ## Technique
 
-- Tout est dans `index.html` (HTML, CSS, JS, sans étape de build). Dés en 3D avec three.js r128 et cannon.js 0.6.2 chargés depuis cdnjs.
+- Tout est dans `index.html` (HTML, CSS, JS, sans étape de build). Dés en 3D avec three.js r128 et cannon.js 0.6.2, copiés dans `lib/` (plus de cdnjs, pour marcher sans réseau).
+- `sw.js` : marche hors ligne. Page = réseau d'abord (4 s max) puis copie gardée ; dés, sons, images, police Roboto = copie gardée puis mise à jour en arrière-plan. Si on ajoute un son ou un fichier, l'ajouter à la liste de `sw.js` et changer le nom du cache (`sprawls-v1` → `v2`).
+- `html` a `overflow-x:clip` : sans ça, l'animation du score (qui dépasse de l'écran) faisait dézoomer la page sur Android.
 - Les icônes sont appelées avec `?v=N` (dans `index.html` et `manifest.webmanifest`) : augmenter N à chaque nouveau logo, sinon les téléphones gardent l'ancien.
 - Réglages et historique gardés dans le `localStorage` du téléphone (clé `sprawlDice4`).
 - `sounds/` : dés, bords, tapis, cloche (sons sous licence MIT, crédits dans `README.md`). `logo.jpg` = logo du club au sol de l'octogone. `icon-*.png` + `manifest.webmanifest` = installation sur l'écran d'accueil.

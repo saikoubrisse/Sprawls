@@ -11,3 +11,5 @@ En ligne : https://saikoubrisse.github.io/Sprawls/ (GitHub Pages).
 
 Crédits sons : bruits de dés et de bord de table du projet 3d-dice/dice-box-threejs (MIT),
 cloche de boxe du projet Antoine-lab-pixel/BoxingClock (MIT).
+
+Bibliothèques 3D (dans `lib/`) : three.js r128 et cannon.js 0.6.2, sous licence MIT (licence en tête de chaque fichier).
